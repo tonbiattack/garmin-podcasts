@@ -16,6 +16,12 @@ Download your favorite episodes or keep your up-to-date with the most recent one
 - Subscription management
 - Configurable playback queue
 - Episode progress tracking, resume from where you left
+- [Local MP3 server](local-mp3.html): your own files, with per-file resume
+- Forerunner 165 Music (`fr165m`) support
+
+## Links
+- [How to use](how-to-use.html)
+- [Local MP3 files](local-mp3.html)
 
 ## Screeshots
 

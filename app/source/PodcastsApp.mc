@@ -13,11 +13,16 @@ class PodcastsApp extends Application.AudioContentProviderApp {
     }
 
     function initData(){
-        // If the storage scheme as changed, delete the sotred data to avoid crashes
+        // If the storage scheme has changed, migrate or delete the stored data
+        // to avoid crashes
         var storageVersion = Storage.getValue(Constants.STORAGE_VERSION);
         if(storageVersion != Constants.STORAGE_VERSION_VALUE){
-            Log.debug("Storage version changed! Deleting data...");
-            Storage.clearValues();
+            if(storageVersion == 5){
+                migrateFromVersion5();
+            }else{
+                Log.debug("Storage version changed! Deleting data...");
+                Storage.clearValues();
+            }
             Storage.setValue(Constants.STORAGE_VERSION, Constants.STORAGE_VERSION_VALUE);
         }
 
@@ -27,6 +32,31 @@ class PodcastsApp extends Application.AudioContentProviderApp {
         // Starting download in background
         $.podcastsProvider = new PodcastsProviderWrapper();
         $.podcastsProvider.getSilent();
+    }
+
+    // Migrate episodes stored with version 5 (no EPISODE_ID / EPISODE_URL)
+    // to the current data layout, keeping downloaded media and playback
+    // positions instead of wiping all user data.
+    function migrateFromVersion5(){
+        Log.debug("Migrating storage from version 5...");
+
+        var episodes = StorageHelper.get(Constants.STORAGE_EPISODES, {});
+        var episodeIds = episodes.keys();
+
+        for(var i=0; i<episodeIds.size(); i++){
+            var oldEpisode = episodes[episodeIds[i]];
+            if(oldEpisode == null || oldEpisode.size() >= Constants.EPISODE_DATA_SIZE){
+                continue;
+            }
+
+            var episode = new [Constants.EPISODE_DATA_SIZE];
+            for(var j=0; j<oldEpisode.size(); j++){
+                episode[j] = oldEpisode[j];
+            }
+            episodes[episodeIds[i]] = episode;
+        }
+
+        Storage.setValue(Constants.STORAGE_EPISODES, episodes);
     }
 
     // Get a Media.ContentDelegate for use by the system to get and iterate through media on the device

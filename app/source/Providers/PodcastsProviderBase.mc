@@ -46,6 +46,13 @@ class PodcastsProviderBase {
 
     }
 
+    // Retrieve the episodes of a podcast.
+    // The callback receives a list of [episodeId, episode] pairs.
+    function getEpisodes(podcast, doneCallback, errorCallback){
+        var request = new EpisodesRequest(Data.genPodcastId(podcast), doneCallback, errorCallback);
+        request.request(podcast);
+    }
+
     function add(podcast, doneCallback, errorCallback){
         self.doneCallback = doneCallback;
         self.errorCallback = errorCallback;

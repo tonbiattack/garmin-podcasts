@@ -3,4 +3,9 @@
     <bitmap id="PlayerIcon" filename="player_icon.png"/>
     <bitmap id="TickIcon" filename="tick_icon.png"/>
     <bitmap id="MissingArtworkIcon" filename="missing_artwork_icon.png"/>
+
+    <!-- CompactLib resources (copied from libs/garmin-compact-lib/resources) -->
+    <bitmap id="pickerBtnDone" filename="picker_key_done.png" />
+    <bitmap id="pickerBtnSpace" filename="picker_key_space.png" />
+    <bitmap id="pickerBtnBackspace" filename="picker_key_backspace.png" />
 </drawables>

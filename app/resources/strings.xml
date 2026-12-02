@@ -20,6 +20,8 @@
     <string id="errorNoPodcastEpisodes">Unable to retrieve episodes for this podcast!</string>
     <string id="errorNoCredentials">Login or Device ID not set!</string>
     <string id="errorTooManySubs">Too many\nsubscriptions!</string>
+    <string id="errorNoLocalServerUrl">Local MP3 server URL not set!</string>
+    <string id="errorLocalIndex">Unable to load index.json from the local MP3 server</string>
 
     <!-- Titles -->
     <string id="titleQueueMenu">Queue</string>
@@ -38,4 +40,12 @@
     <string id="loading">Loading...</string>
     <string id="episodes">episodes</string>
     <string id="podcasts">podcasts</string>
+
+    <!-- Local MP3 server -->
+    <string id="localMP3">Local MP3 server</string>
+    <string id="settingLocalServerUrlTitle">Local MP3 server URL</string>
+    <string id="localMP3DefaultName">Local MP3 files</string>
+
+    <!-- CompactLib resources (copied from libs/garmin-compact-lib/resources) -->
+    <string id="progressMsg">Loading...</string>
 </strings>

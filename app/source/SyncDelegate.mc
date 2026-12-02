@@ -73,6 +73,12 @@ class SyncDelegate extends Communications.SyncDelegate {
         var podcastId = episodes[episodeId][Constants.EPISODE_PODCAST];
         var artworkUrl = podcasts[podcastId][Constants.PODCAST_ARTWORK];
 
+        // Not every podcast (nor the local MP3 server) provides artwork
+        if(artworkUrl == null){
+            Log.debug("No artwork for " + podcastId);
+            getMediaInfo();
+            return;
+        }
 
         if(!needsArtwork(downloadsIterator.item())){
             Log.debug("Skipping artwork " + artworkUrl);
@@ -107,6 +113,14 @@ class SyncDelegate extends Communications.SyncDelegate {
         var episodeId = downloadsIterator.item();
         var podcastId = episodes[episodeId][Constants.EPISODE_PODCAST];
         var podcastUrl = podcasts[podcastId][Constants.PODCAST_URL];
+
+        // Episodes from the local MP3 server already know their media URL, so
+        // the feed-parser backend is not involved at all
+        var directUrl = episodes[episodeId][Constants.EPISODE_URL];
+        if(directUrl != null){
+            downloadMedia(directUrl);
+            return;
+        }
 
         var mediaUrlRequest = new CompactLib.Utils.CompactRequest(null);
         mediaUrlRequest.request(

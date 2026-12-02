@@ -1,1 +1,7 @@
 project.manifest = manifest.xml
+
+# CompactLib (libs/garmin-compact-lib) is compiled from source instead of being
+# consumed as the prebuilt barrel: the committed barrel binary was built for an
+# older SDK and rejects newer products (e.g. fr165m) with
+# "The 'CompactLib' Monkey Barrel does not support device id ...".
+base.sourcePath = $(base.sourcePath);..\libs\garmin-compact-lib\source
