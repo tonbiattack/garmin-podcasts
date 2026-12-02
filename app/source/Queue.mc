@@ -104,7 +104,7 @@ class QueueItem extends WatchUi.CustomMenuItem {
 
             tickBitmap = WatchUi.loadResource(Rez.Drawables.TickIcon);
 
-            if(episode[Constants.EPISODE_PROGRESS] != null){
+            if(episode[Constants.EPISODE_PROGRESS] != null && episode[Constants.EPISODE_DURATION] != null && episode[Constants.EPISODE_DURATION] > 0){
                 progress = episode[Constants.EPISODE_PROGRESS].toFloat()/episode[Constants.EPISODE_DURATION].toFloat();
             }else{
                 progress = 0;

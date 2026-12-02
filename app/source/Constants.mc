@@ -14,7 +14,7 @@ module Constants {
     const IMAGE_SIZE = 64;
     const CUSTOM_MENU_HEIGHT = 108;
 
-    const STORAGE_VERSION_VALUE = 5;
+    const STORAGE_VERSION_VALUE = 6;
 
     // Data structures
     enum {
@@ -40,6 +40,8 @@ module Constants {
         EPISODE_MEDIA,
         EPISODE_PROGRESS,
         EPISODE_IN_QUEUE,
+        EPISODE_ID,
+        EPISODE_URL,
         EPISODE_DATA_SIZE
     }
 }

@@ -20,6 +20,7 @@
             <iq:product id="fenix7"/>
             <iq:product id="fenix7s"/>
             <iq:product id="fenix7x"/>
+            <iq:product id="fr165m"/>
             <iq:product id="fr245m"/>
             <iq:product id="fr255m"/>
             <iq:product id="fr255sm"/>
@@ -51,8 +52,5 @@
             <iq:uses-permission id="Communications"/>
         </iq:permissions>
         <iq:languages/>
-        <iq:barrels>
-            <iq:depends name="CompactLib" version="1.0.0"/>
-        </iq:barrels>
     </iq:application>
 </iq:manifest>

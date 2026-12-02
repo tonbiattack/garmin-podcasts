@@ -9,7 +9,8 @@ class PodcastsProviderWrapper {
     enum {
         PODCAST_SERVICE_LOCAL,
         PODCAST_SERVICE_GPODDER,
-        PODCAST_SERVICE_NEXTCLOUD
+        PODCAST_SERVICE_NEXTCLOUD,
+        PODCAST_SERVICE_LOCAL_MP3
     }
 
     private var provider;
@@ -31,6 +32,10 @@ class PodcastsProviderWrapper {
             provider = new PodcastsProvider_Nextcloud();
             break;
 
+            case PODCAST_SERVICE_LOCAL_MP3:
+            provider = new PodcastsProvider_LocalMP3();
+            break;
+
             default:
             provider = new PodcastsProvider_Local();
             break;
@@ -41,6 +46,11 @@ class PodcastsProviderWrapper {
         if(provider.valid()){
             provider.get(null, null, null);
         }
+    }
+
+    // Retrieve the episodes of a podcast as [episodeId, episode] pairs
+    function getEpisodes(podcast, doneCallback, errorCallback){
+        provider.getEpisodes(podcast, doneCallback, errorCallback);
     }
 
     function get(callback){

@@ -2,3 +2,4 @@ out
 app/bin
 app/source/Secrets.mc
 .vscode
+server/local-mp3/__pycache__/

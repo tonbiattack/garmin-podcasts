@@ -20,6 +20,8 @@ class EpisodeDownload {
     var episodes;
     var menuEpisodes;
 
+    var podcastId;
+
     function initialize(){
         saved = StorageHelper.get(Constants.STORAGE_EPISODES, {});
         episodes = StorageHelper.get(Constants.STORAGE_EPISODES, {});
@@ -94,44 +96,45 @@ class EpisodeDownload {
 
     function getEpisodes(){
 
-        var podcastId = podcasts.keys()[view.getSelected()];
-        var podcast = podcasts[podcastId];
+        podcastId = podcasts.keys()[view.getSelected()];
 
-        var episodesRequest = new CompactLib.Utils.CompactRequest(WatchUi.loadResource(Rez.JsonData.connectionErrors));
+        // Show a loading indicator while the episode list is fetched
+        progressBar = new WatchUi.ProgressBar(WatchUi.loadResource(Rez.Strings.loading), null);
+        WatchUi.pushView(progressBar, new CompactLib.Utils.RemoteProgressDelegate(), WatchUi.SLIDE_LEFT);
 
-        episodesRequest.requestShowProgress(
-            Constants.URL_FEEDPARSER_ROOT,
-            {"feedUrl" => podcast[Constants.PODCAST_URL], "max" => Constants.FEEDPARSER_MAX_EPISODES},
-            method(:onEpisodes),
-            null);
+        $.podcastsProvider.getEpisodes(podcasts[podcastId], method(:onEpisodes), method(:onEpisodesError));
     }
 
-    function onEpisodes(data, context) {
+    function onEpisodesError(msg){
+        progressBar = null;
+        var alert = new Ui.CompactAlert(msg);
+        alert.switchTo();
+    }
 
-        var podcastId = podcasts.keys()[view.getSelected()];
+    // Callback for PodcastsProviderWrapper.getEpisodes: receives the list of
+    // [episodeId, episode] pairs
+    function onEpisodes(episodesList) {
+
+        progressBar = null;
+
         var podcast = podcasts[podcastId];
 
         var episodesMenu = new WatchUi.CheckboxMenu({:title => podcast[Constants.PODCAST_TITLE]});
         menuEpisodes = {};
 
-        var items = data.get("feed");
-        if(items != null){
-            for(var i=0; i<items.size(); i++){
-                // FIXME: Might never be null!
-                var episode = Data.parseEpisode(items[i], podcastId);
-                if(episode != null){
-                    var episodeId = Data.genEpisodeId(episode);
-                    menuEpisodes.put(episodeId, episode);
-                    episodesMenu.addItem(new WatchUi.CheckboxMenuItem(episode[Constants.EPISODE_TITLE], "", episodeId, episodes.hasKey(episodeId), {}));
-                }
+        if(episodesList != null){
+            for(var i=0; i<episodesList.size(); i++){
+                var episodeId = episodesList[i][0];
+                var episode = episodesList[i][1];
+                menuEpisodes.put(episodeId, episode);
+                episodesMenu.addItem(new WatchUi.CheckboxMenuItem(episode[Constants.EPISODE_TITLE], "", episodeId, episodes.hasKey(episodeId), {}));
             }
-
         }
 
         if(menuEpisodes.size() > 0){
             WatchUi.switchToView(episodesMenu, new EpisodeSelectDelegate(self.weak()), WatchUi.SLIDE_LEFT);
         }else{
-            var alert = new Ui.CompactAlert(Rez.Strings.errorNoPodcastEpisodes);
+            var alert = new Ui.CompactAlert(WatchUi.loadResource(Rez.Strings.errorNoPodcastEpisodes));
             alert.switchTo();
         }
     }

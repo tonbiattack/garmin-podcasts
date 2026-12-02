@@ -10,6 +10,7 @@ title: "How to use"
 - [Download episodes](#download-episodes)
 - [Delete an episode](#delete-an-episode)
 - [Playback queue](#playback-queue)
+- [Local MP3 files](#local-mp3-files)
 
 ## Getting Started
 
@@ -101,3 +102,25 @@ To manage the playback queue, from the main menu:
 3. When you are done, press back
 
 At this point you will be prompted to start the playback immediately, select yes if you are ready, or no if you want to do it later. 
+
+## Local MP3 files
+
+Besides podcast feeds, the app can download files that you serve from your own
+PC. This is useful for MP3/M4A/WAV files that have no RSS feed.
+
+1. Start the helper server on your PC:
+
+   `ash
+   python server/local-mp3/serve.py --dir "C:\Users\me\Music\my-mp3s"
+   `
+
+2. Publish it over HTTPS with a certificate the watch trusts (plain HTTP and
+   self-signed certificates are rejected with `-1001`). See
+   [Local MP3 files](local-mp3.html) for the available options.
+3. In the app settings set **Local MP3 server URL** to that HTTPS base URL.
+4. On the watch: **Manage** -> **Music Providers** -> **Podcasts** ->
+   **Settings** -> **Subscription service** -> **Local MP3 server**.
+5. Download the tracks from **Manage Episodes** -> **Download**.
+
+Each file keeps its own playback position, so you can stop in the middle of a
+long recording and pick it up later, even after restarting the app.

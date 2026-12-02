@@ -22,6 +22,9 @@ class Settings extends Ui.CompactMenu {
             case PodcastsProviderWrapper.PODCAST_SERVICE_NEXTCLOUD:
             return WatchUi.loadResource(Rez.Strings.nextcloud);
 
+            case PodcastsProviderWrapper.PODCAST_SERVICE_LOCAL_MP3:
+            return WatchUi.loadResource(Rez.Strings.localMP3);
+
             default:
             return WatchUi.loadResource(Rez.Strings.none);
         }
@@ -58,6 +61,10 @@ class SettingsPodcastServiceDelegate extends WatchUi.Menu2InputDelegate {
 
             case :nextcloud:
             app.setProperty("settingPodcastService", PodcastsProviderWrapper.PODCAST_SERVICE_NEXTCLOUD);
+            break;
+
+            case :localMP3:
+            app.setProperty("settingPodcastService", PodcastsProviderWrapper.PODCAST_SERVICE_LOCAL_MP3);
             break;
 
             default:

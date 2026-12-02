@@ -48,6 +48,15 @@ class Data {
     }
 
     function genEpisodeId(episode){
+
+        // Episodes coming from local MP3 servers have a stable, explicit id
+        // based on the file name, so the episode keeps its playback position
+        // even if the file is re-added or the list order changes.
+        var id = episode[Constants.EPISODE_ID];
+        if(id != null){
+            return id;
+        }
+
         return episode[Constants.EPISODE_PODCAST] + "_" + episode[Constants.EPISODE_DATE];
     }
 }
